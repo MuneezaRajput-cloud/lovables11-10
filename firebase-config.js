@@ -1,4 +1,4 @@
-// Create a Firebase Web App and paste its config values here.
+// Add the config from Firebase Console > Project settings > Your apps > Web app.
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyDWD9TyujbgF5PYKhbm1VrsSTlkLI5fS3k",
   authDomain: "lovables-11outof10.firebaseapp.com",

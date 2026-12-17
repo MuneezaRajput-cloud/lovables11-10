@@ -4,13 +4,14 @@ service cloud.firestore {
     match /letters/{letterId} {
       allow get: if true;
       allow list: if false;
-      allow create: if request.resource.data.keys().hasAll(['from','to','message','theme','photo','createdAt'])
-        && request.resource.data.keys().hasOnly(['from','to','message','theme','photo','createdAt'])
-        && request.resource.data.from is string && request.resource.data.from.size() > 0 && request.resource.data.from.size() <= 45
-        && request.resource.data.to is string && request.resource.data.to.size() > 0 && request.resource.data.to.size() <= 45
-        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 3500
-        && request.resource.data.theme in ['rose','lavender','sage','midnight']
-        && request.resource.data.photo is string && request.resource.data.photo.size() <= 850000;
+      allow create: if request.resource.data.keys().hasAll(['design','createdAt'])
+        && request.resource.data.keys().hasOnly(['design','createdAt'])
+        && request.resource.data.design is map
+        && request.resource.data.design.cover is map
+        && request.resource.data.design.letter is map
+        && request.resource.data.design.music is map
+        && request.resource.data.design.letter.message is string
+        && request.resource.data.design.letter.message.size() <= 3500;
       allow update, delete: if false;
     }
   }
